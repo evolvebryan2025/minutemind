@@ -84,6 +84,21 @@ const MeetingDetail = () => {
       setLoading(false);
     };
     fetchAll();
+
+    // Poll for status updates while processing
+    const interval = setInterval(async () => {
+      const { data } = await supabase.from("meetings").select("status").eq("id", id).single();
+      if (data) {
+        setMeeting((prev) => prev ? { ...prev, status: data.status as Meeting["status"] } : prev);
+        if (data.status === "completed" || data.status === "failed") {
+          clearInterval(interval);
+          // Re-fetch all data when completed
+          if (data.status === "completed") fetchAll();
+        }
+      }
+    }, 5000);
+
+    return () => clearInterval(interval);
   }, [id]);
 
   const toggleComplete = async (actionId: string, currentValue: boolean) => {

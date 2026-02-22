@@ -1,1 +1,4 @@
 project_id = "jcnletgkrhgeronncybo"
+
+[functions.process-meeting]
+verify_jwt = false

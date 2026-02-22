@@ -62,6 +62,12 @@ const UploadPage = () => {
       if (dbError) throw dbError;
 
       toast.success("Meeting uploaded! Processing will begin shortly.");
+
+      // Trigger background processing
+      supabase.functions.invoke("process-meeting", {
+        body: { meeting_id: data.id },
+      }).catch((err) => console.error("Processing trigger failed:", err));
+
       navigate(`/meeting/${data.id}`);
     } catch (error: any) {
       toast.error(error.message || "Upload failed");
@@ -89,6 +95,11 @@ const UploadPage = () => {
       if (error) throw error;
 
       toast.success("Meeting link saved! Processing will begin shortly.");
+
+      supabase.functions.invoke("process-meeting", {
+        body: { meeting_id: data.id },
+      }).catch((err) => console.error("Processing trigger failed:", err));
+
       navigate(`/meeting/${data.id}`);
     } catch (error: any) {
       toast.error(error.message || "Failed to save");
