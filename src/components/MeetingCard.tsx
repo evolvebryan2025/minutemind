@@ -1,8 +1,23 @@
+import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import StatusBadge from "@/components/StatusBadge";
-import { Calendar, Clock } from "lucide-react";
+import { Calendar, Clock, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { format } from "date-fns";
+import { deleteMeeting } from "@/lib/deleteMeeting";
+import { toast } from "sonner";
 
 interface MeetingCardProps {
   id: string;
@@ -10,13 +25,30 @@ interface MeetingCardProps {
   status: "uploading" | "transcribing" | "analyzing" | "completed" | "failed";
   created_at: string;
   duration_seconds?: number | null;
+  onDeleted?: (id: string) => void;
 }
 
-const MeetingCard = ({ id, title, status, created_at, duration_seconds }: MeetingCardProps) => {
+const MeetingCard = ({ id, title, status, created_at, duration_seconds, onDeleted }: MeetingCardProps) => {
+  const [deleting, setDeleting] = useState(false);
+
   const formatDuration = (seconds: number) => {
     const m = Math.floor(seconds / 60);
     const s = seconds % 60;
     return `${m}m ${s}s`;
+  };
+
+  const handleDelete = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDeleting(true);
+    const result = await deleteMeeting(id);
+    if (result.success) {
+      toast.success("Meeting deleted successfully");
+      onDeleted?.(id);
+    } else {
+      toast.error(result.error || "Failed to delete meeting");
+    }
+    setDeleting(false);
   };
 
   return (
@@ -41,7 +73,40 @@ const MeetingCard = ({ id, title, status, created_at, duration_seconds }: Meetin
                 )}
               </div>
             </div>
-            <StatusBadge status={status} />
+            <div className="flex items-center gap-2">
+              <StatusBadge status={status} />
+              <AlertDialog>
+                <AlertDialogTrigger asChild onClick={(e) => e.stopPropagation()}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                    onClick={(e) => e.preventDefault()}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent onClick={(e) => e.stopPropagation()}>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Delete Meeting</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      Are you sure you want to delete "{title}"? This will permanently remove the
+                      meeting, its transcript, summary, and all action items. This action cannot be undone.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel onClick={(e) => e.stopPropagation()}>Cancel</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={handleDelete}
+                      disabled={deleting}
+                      className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                    >
+                      {deleting ? "Deleting..." : "Delete"}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </div>
           </div>
         </CardContent>
       </Card>

@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 const navItems = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
   { title: "Upload", url: "/upload", icon: Upload },
-  { title: "Action Items", url: "/actions", icon: ListChecks },
+  { title: "Bryan's Tasks", url: "/actions", icon: ListChecks },
 ];
 
 const AppLayout = ({ children }: { children: React.ReactNode }) => {
@@ -40,10 +40,10 @@ const AppLayout = ({ children }: { children: React.ReactNode }) => {
       >
         <div className="flex items-center justify-between p-5 border-b border-sidebar-border">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg gradient-primary flex items-center justify-center">
+            <div className="h-8 w-8 rounded-lg gradient-primary flex items-center justify-center btn-shimmer">
               <Mic className="h-4 w-4 text-primary-foreground" />
             </div>
-            <span className="font-bold text-lg text-sidebar-accent-foreground">MeetingMind</span>
+            <span className="font-display font-bold text-lg text-sidebar-accent-foreground">MinuteMind</span>
           </div>
           <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-sidebar-foreground">
             <X className="h-5 w-5" />

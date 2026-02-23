@@ -43,18 +43,18 @@ const Auth = () => {
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <div className="w-full max-w-md space-y-8 animate-fade-in">
         <div className="text-center space-y-2">
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <div className="h-10 w-10 rounded-xl gradient-primary flex items-center justify-center">
+          <div className="flex items-center justify-center gap-2.5 mb-6">
+            <div className="h-10 w-10 rounded-xl gradient-primary flex items-center justify-center btn-shimmer">
               <Mic className="h-5 w-5 text-primary-foreground" />
             </div>
-            <span className="text-2xl font-bold">MeetingMind</span>
+            <span className="text-2xl font-display font-bold">MinuteMind</span>
           </div>
-          <h1 className="text-2xl font-bold">
+          <h1 className="text-2xl font-display font-bold">
             {isLogin ? "Welcome back" : "Create your account"}
           </h1>
           <p className="text-muted-foreground">
             {isLogin
-              ? "Sign in to access your meetings"
+              ? "Sign in to your meeting intelligence hub"
               : "Start extracting intelligence from meetings"}
           </p>
         </div>

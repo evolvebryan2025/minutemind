@@ -127,7 +127,11 @@ const Dashboard = () => {
         <div className="space-y-3">
           <h2 className="text-lg font-semibold">Recent Meetings</h2>
           {meetings.map((meeting) => (
-            <MeetingCard key={meeting.id} {...meeting} />
+            <MeetingCard
+              key={meeting.id}
+              {...meeting}
+              onDeleted={(id) => setMeetings((prev) => prev.filter((m) => m.id !== id))}
+            />
           ))}
         </div>
       )}
